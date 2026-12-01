@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Nothing here writes to the repository.
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Compile (${{ matrix.target }})
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # The same targets install.sh picks on Apple Silicon and on Intel.
+        target: [arm64-apple-macos12.0, x86_64-apple-macos12.0]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Same command as install.sh step 3, without installing into /Applications.
+      - name: swiftc
+        run: |
+          mkdir -p build
+          swiftc AirPodsBar/main.swift AirPodsBar/AppDelegate.swift \
+                 AirPodsBar/BatteryMonitor.swift AirPodsBar/ContentView.swift \
+            -o build/AirPodsBar \
+            -sdk "$(xcrun --show-sdk-path)" \
+            -target "${{ matrix.target }}" \
+            -framework SwiftUI -framework AppKit -framework IOBluetooth \
+            -framework Carbon -framework Combine -framework UserNotifications \
+            -O
+          file build/AirPodsBar
+
+      - name: Shell scripts
+        run: bash -n install.sh && bash -n create_dmg.sh
