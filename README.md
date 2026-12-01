@@ -51,7 +51,7 @@ Built entirely with native Swift and SwiftUI. No Electron. No Homebrew. No backg
 
 ### Download (recommended)
 
-1. Download **AirPodsBar.dmg** from the [latest release](https://github.com/VIK-DD/AirPodsBar/releases/latest)
+1. Download the **.dmg** from the [latest release](https://github.com/VIK-DD/AirPodsBar/releases/latest)
 2. Open the DMG and drag **AirPodsBar** into your **Applications** folder
 3. Launch it — the 🎧 icon appears in your menu bar
 
@@ -98,6 +98,7 @@ AirPodsBar/
 │   ├── BatteryMonitor.swift    # Data fetching, charging inference, notifications
 │   └── ContentView.swift       # SwiftUI interface
 ├── Assets/                     # Screenshots and icon for README
+├── AirPodsBar.xcodeproj        # Xcode project (optional — install.sh doesn't need it)
 ├── install.sh                  # Build + install script (for source builds)
 ├── create_dmg.sh               # Creates a distributable DMG after build
 ├── com.vik.airpodsbar.plist    # LaunchAgent for login startup
@@ -143,4 +144,4 @@ rm -f ~/Library/LaunchAgents/com.vik.airpodsbar.plist
 
 ---
 
-<p align="center">Made to be calm, fast, and yours · Made in Moldova 🇲🇩</p>
+<p align="center"><strong>Calm, capable and yours</strong> · Made in Moldova 🇲🇩</p>
